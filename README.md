@@ -1,10 +1,11 @@
 # SKV_labs
 
-Практикум по Git и GitHub. Ветки, история изменений, совместная разработка и автоматические проверки.
+Практикум по Git и GitHub. Ветки, история изменений,
+совместная разработка и автоматические проверки.
 
 Автор — DanilaTckachyov.
 
-![CI](https://github.com/DanilaTckachyov/SKV_labs/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/danilatckachyov/SKV_labs/actions/workflows/ci.yml/badge.svg)
 
 ## Проверка
 
