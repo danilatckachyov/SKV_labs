@@ -1,0 +1,8 @@
+diff --git a/features.txt b/features.txt
+index c9dcf1e..ead0e5d 100644
+--- a/features.txt
++++ b/features.txt
+@@ -1 +1,3 @@
+ первая фича
++вторая фича
++третья фича

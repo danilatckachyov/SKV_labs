@@ -1,0 +1,9 @@
+* ff04aa7 feat: add third feature
+* bd72260 fix: correct second feature
+* 0583522 Revert "feat: add second feature"
+| * 41fa00f feat: add third feature
+|/  
+* 7fe9ab7 feat: add second feature
+* 4e9ca4b feat: add first feature
+* 39ee573 chore: add .gitignore
+* e89ff32 docs: introduce Git practice project
