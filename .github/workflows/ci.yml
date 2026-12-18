@@ -1,0 +1,41 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  APP_VERSION: ${{ vars.APP_VERSION || '1.0.1' }}
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q calc.py test_calc.py
+      - run: python -m unittest -v
+      - run: npx --yes markdownlint-cli@0.44.0 '*.md'
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx run pip-audit -r requirements.txt
+  deploy:
+    needs: [checks, security]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: zip calculator.zip calc.py requirements.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calculator-${{ env.APP_VERSION }}
+          path: calculator.zip
+      - run: |
+          git fetch --tags
+          if ! git rev-parse -q --verify "refs/tags/v$APP_VERSION"; then
+            git tag "v$APP_VERSION"
+            git push origin "refs/tags/v$APP_VERSION"
+          fi

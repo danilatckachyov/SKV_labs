@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+echo "Commit created at $(date -Iseconds) $(git rev-parse --short HEAD)" >> commit.log

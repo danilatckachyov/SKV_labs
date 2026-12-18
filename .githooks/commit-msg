@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+grep -Eq '^(feat|fix|docs|style|refactor|perf|test|chore|ci|build)(\([^)]+\))?!?: .+' <(head -1 "$1") || { echo 'Use Conventional Commits'; exit 1; }
