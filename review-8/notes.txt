@@ -1,8 +1,0 @@
-a4f0f46 docs: name the statistics in the title
-4161835 docs: introduce numeric analysis
-c188706 fix: reject nonfinite values before aggregation
-ae74453 ci: build NumFile, test the archive and deploy isolated preview pages
-91de98a feat: add a JSON interface for files and stdin
-61a6747 feat: calculate sum, mean and optional bounds
-18d231f feat: read a sequence of numbers
-fc0f1ac docs: add Markdown reports for labs 1–5
