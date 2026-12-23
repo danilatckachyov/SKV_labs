@@ -15,3 +15,8 @@ class Statistics(unittest.TestCase):
 
     def test_precision(self):
         self.assertEqual(summarize([1e16, 1, -1e16])["total"], 1)
+
+    def test_infinity(self):
+        for value in ("nan", "inf", "1e999"):
+            with self.assertRaises(ValueError):
+                parse(value)
