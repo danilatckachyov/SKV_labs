@@ -12,3 +12,4 @@ assert json.loads(run("-", b"2 5").stdout)["mean"] == 3.5
 assert run("-", b"1 x").returncode == 2
 assert run("no-file-here.txt").returncode == 2
 print("Four interface tests passed")
+assert run("-", b"inf").returncode == 2

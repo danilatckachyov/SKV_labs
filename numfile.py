@@ -6,6 +6,8 @@ def parse(text):
     values = [float(item) for item in text.split()]
     if not values:
         raise ValueError("empty input")
+    if not all(map(math.isfinite, values)):
+        raise ValueError("use finite numbers")
     return values
 
 
