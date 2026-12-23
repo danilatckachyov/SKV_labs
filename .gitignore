@@ -7,3 +7,8 @@ Thumbs.db
 __pycache__/
 *.pyc
 .env
+
+.coverage
+public/
+dist/
+coverage.xml
