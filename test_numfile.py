@@ -20,3 +20,26 @@ class Statistics(unittest.TestCase):
         for value in ("nan", "inf", "1e999"):
             with self.assertRaises(ValueError):
                 parse(value)
+
+
+class CommandLine(unittest.TestCase):
+    def invoke(self, data):
+        import io
+        import runpy
+        import contextlib
+        from unittest.mock import patch
+        output = io.StringIO()
+        with patch("sys.argv", ["numfile", "-"]), patch("sys.stdin") as stream:
+            stream.buffer.read.return_value = data
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
+                runpy.run_module("numfile", run_name="__main__")
+        return output.getvalue()
+
+    def test_bom(self):
+        import json
+        self.assertEqual(json.loads(self.invoke(b"\xef\xbb\xbf2 6"))["mean"], 4)
+
+    def test_error_code(self):
+        with self.assertRaises(SystemExit) as exc:
+            self.invoke(b"nan")
+        self.assertEqual(exc.exception.code, 2)
