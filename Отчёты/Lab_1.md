@@ -19,7 +19,7 @@
 
 - e89ff32 — создание README.md
 - 39ee573 — добавление .gitignore
-- ssh -T git@github.com → successfully authenticated
+- `ssh -T git@github.com` → successfully authenticated
 
 ## Вывод
 
