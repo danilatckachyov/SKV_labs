@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>NumFile — защита проекта</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#173b40;font:clamp(18px,2.1vw,38px)/1.45 Arial,sans-serif}
+html{scroll-snap-type:y mandatory}section{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:6vh 9vw;scroll-snap-align:start}
+section:first-child,section:nth-child(5){background:#103638;color:#fcf9ea}section:first-child h1{font-size:clamp(46px,7vw,128px);max-width:15ch}
+h1,h2{line-height:1.04;letter-spacing:-.04em;margin:.4em 0;font-size:clamp(32px,4vw,86px)}
+p{max-width:61ch;margin:.55em 0}pre{padding:.7em;background:#d9ede2;color:#12383a;margin:.2em 0;white-space:pre-wrap;overflow-wrap:anywhere}
+small{font-weight:bold;letter-spacing:.1em;color:#168272}section:first-child small,section:nth-child(5) small{color:#99e7bd}
+table{border-collapse:collapse;font-size:.88em}td{border-bottom:1px solid #90aaa0;padding:.58em .6em .58em 0}tr:first-child{font-weight:bold}
+@media print{section{page-break-after:always}html{scroll-snap-type:none}}
+</style><section><small>NUMFILE &nbsp; 01 / 08</small><h1>NumFile и управление версиями</h1><p>Ткачев Данила Дмитриевич, ПИН-б-о-24(2)</p><p>Защита лабораторных работ № 9 и 10. 16 декабря</p></section><section><small>NUMFILE &nbsp; 02 / 08</small><h2>Что можно узнать из файла чисел?</h2><p>Программа читает измерения, разделённые пробелами или переводами строк.
+Три значения дают сумму 12 и среднее 4.</p><pre>printf &#x27;10 -2 4&#x27; | python numfile.py -</pre><pre>{&quot;count&quot;: 3, &quot;total&quot;: 12.0, &quot;mean&quot;: 4.0}</pre></section><section><small>NUMFILE &nbsp; 03 / 08</small><h2>Как выбрать стратегию ветвления</h2><table><tr><td> Задача </td><td> Подход </td><td> Причина </td></tr><tr><td> Подготовить версию утилиты </td><td> Git Flow </td><td> Отдельная стабилизация </td></tr><tr><td> Проверить сайт до выпуска </td><td> GitLab Flow </td><td> Раздельные окружения </td></tr><tr><td> Быстро менять интерфейс </td><td> Trunk-based </td><td> Короткий цикл проверок </td></tr></table></section><section><small>NUMFILE &nbsp; 04 / 08</small><h2>Первый выпуск NumFile</h2><p>Три ветки последовательно добавили разбор чисел, вычисления и чтение файла.
+В develop каждая функция вошла отдельным слиянием.</p><p>Ветка releases/v1.0.0 фиксирует первый выпуск.
+Исправление из hotfix/nonfinite также включено в develop.</p></section><section><small>NUMFILE &nbsp; 05 / 08</small><h2>Как бесконечность попала в расчёт?</h2><p>Python допускает преобразование строки 1e999 в бесконечность.
+Это значение нельзя представить обычным числом JSON.</p><p>Теперь программа проверяет каждое число через math.isfinite.
+При ошибке процесс возвращает код 2.</p></section><section><small>NUMFILE &nbsp; 06 / 08</small><h2>Что проверяют тесты</h2><p>Десять модульных тестов охватывают 33 исполняемые строки двух модулей.
+Пять проверок отдельно запускают собранный архив через командную строку.</p><p>Тест на потерю точности использует числа 1e16, 1 и −1e16.
+Функция math.fsum сохраняет единицу при суммировании.</p></section><section><small>NUMFILE &nbsp; 07 / 08</small><h2>Как доставить проверенную версию</h2><p>GitHub Actions собирает архив Python и образ Docker.
+Тестовый проект запускает контейнер и сверяет поля JSON с образцом.</p><p>Тестовый сайт обновляется из staging. Рабочую версию выбирают вручную
+из истории main. Для отката нужен идентификатор проверенного коммита.</p></section><section><small>NUMFILE &nbsp; 08 / 08</small><h2>Как добавить поля в результат</h2><p>Флаг SHOW_BOUNDS добавляет минимум и максимум. Без флага прежние
+потребители получают три стандартных поля.</p><pre>SHOW_BOUNDS=1 python numfile.py numbers.txt</pre><p>Следующий шаг — обрабатывать крупные файлы по частям.</p></section><script>onkeydown=e=>{let v=({ArrowRight:1,ArrowLeft:-1,PageDown:1,PageUp:-1})[e.key];if(v){e.preventDefault();scrollBy(0,v*innerHeight)}}</script></html>
