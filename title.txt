@@ -1,1 +1,1 @@
-NumFile
+NumFile — сумма и среднее
