@@ -1,0 +1,92 @@
+name: Environments
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [staging, production, stop]
+        required: true
+      revision:
+        description: Optional full commit from main for rollback
+      number:
+        description: Review number for manual stop
+  push:
+    branches: [staging]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site-publication
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    outputs:
+      target: ${{ steps.pick.outputs.target }}
+      stop: ${{ steps.pick.outputs.stop }}
+    steps:
+      - id: pick
+        env:
+          ACTION: ${{ github.event.action }}
+          NUMBER: ${{ github.event.number || inputs.number }}
+          TARGET: ${{ inputs.target || 'staging' }}
+        run: |
+          stop=no
+          if [[ "$GITHUB_EVENT_NAME" == pull_request || "$TARGET" == stop ]]; then
+            [[ "$NUMBER" =~ ^[0-9]+$ ]]
+            if [[ "$ACTION" == closed || "$TARGET" == stop ]]; then stop=yes; fi
+            TARGET=review-$NUMBER
+          fi
+          echo "target=$TARGET" >> "$GITHUB_OUTPUT"
+          echo "stop=$stop" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: plan
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ needs.plan.outputs.target }}
+      url: https://danilatckachyov.github.io/SKV_labs/${{ needs.plan.outputs.target }}/
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Render from trusted main without running code from pull requests
+        env:
+          TARGET: ${{ needs.plan.outputs.target }}
+          STOP: ${{ needs.plan.outputs.stop }}
+          REV: ${{ inputs.revision }}
+          PR: ${{ github.event.number }}
+        run: |
+          set -eu
+          git worktree add --detach public origin/site-state
+          if [[ "$STOP" == yes ]]; then
+            git -C public rm --ignore-unmatch -r "$TARGET"
+          else
+            if [[ -n "$PR" ]]; then
+              git fetch origin "refs/pull/$PR/head"
+              REV=$(git rev-parse FETCH_HEAD)
+            elif [[ -n "$REV" ]]; then
+              [[ "$REV" =~ ^[a-f0-9]{40}$ ]]
+              git merge-base --is-ancestor "$REV" HEAD
+            elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+              REV=$GITHUB_SHA
+            else
+              REV=$(git rev-parse HEAD)
+            fi
+            python site.py "$REV" "$TARGET"
+            git log --no-merges --format='%h %s' "$(git describe --tags --abbrev=0 "$REV^")..$REV" > "public/$TARGET/notes.txt"
+          fi
+          cd public
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "docs: update $TARGET"
+          git push origin HEAD:site-state
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
