@@ -1,0 +1,9 @@
+[submodule "libs/shared-library"]
+	path = libs/shared-library
+	url = https://github.com/danilatckachyov/shared-library.git
+[submodule "libs/shared-assets"]
+	path = libs/shared-assets
+	url = https://github.com/danilatckachyov/shared-assets.git
+[submodule "libs/external"]
+	path = libs/external
+	url = https://github.com/octocat/Hello-World.git

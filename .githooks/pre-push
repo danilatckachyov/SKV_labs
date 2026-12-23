@@ -2,3 +2,4 @@
 set -e
 test -f .github/workflows/ci.yml
 python -m unittest -v
+git lfs pre-push "$@"
