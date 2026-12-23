@@ -47,4 +47,4 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: danilatckachyov/shared-assets/.github/workflows/consumer.yml@a14be1489721e2282e364f881d37c3c5473e6c93
+    uses: danilatckachyov/shared-assets/.github/workflows/consumer.yml@62e1c116a51c5282d58087f505324e311c2be9cc
